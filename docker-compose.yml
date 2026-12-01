@@ -1,0 +1,43 @@
+services:
+    mysql:
+        image: mysql:8.0
+        container_name: laravel_course_work
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+        ports:
+            - "${DB_PORT}:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql
+        networks:
+            - laravel_net
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD}"]
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    phpmyadmin:
+        image: phpmyadmin:latest
+        container_name: laravel_phpmyadmin_course_work
+        restart: unless-stopped
+        environment:
+            PMA_HOST: mysql
+            PMA_PORT: 3306
+            UPLOAD_LIMIT: 64M
+        ports:
+            - "8085:80"
+        depends_on:
+            mysql:
+                condition: service_healthy
+        networks:
+            - laravel_net
+
+volumes:
+    mysql_data:
+        driver: local
+
+networks:
+    laravel_net:
+        driver: bridge

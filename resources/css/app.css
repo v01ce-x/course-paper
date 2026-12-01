@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary: #6E5BD0;
+  --color-primary-hover: #5d49c2;
+  --color-primary-light: #F4F2FF;
+  --color-primary-soft: #ECECFF;
+  --color-primary-badge: #E8E4FF;
+  --color-accent-orange: #F24822;
+
+  --color-text-main: #0B2944;
+  --color-border-subtle: #ECECEC;
+}
+
+/* Общие глобальные классы и утилиты контейнера */
+@layer components {
+  .container-custom {
+    width: 100%;
+    max-width: 1220px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .container-full {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* Специфический градиент корешка книги для читалки */
+.book-spine-gradient {
+  background: linear-gradient(90deg, #9585E7 0%, #6E5BD0 50%, #9585E7 100%);
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #F24822;
+}
