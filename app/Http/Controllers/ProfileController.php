@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProfileRequest;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -21,12 +22,11 @@ class ProfileController extends Controller
         return view('pages.profile.edit', ['user' => $user]);
     }
 
-    public function edit(Request $request)
+    public function edit(ProfileRequest $request)
     {
         $user = Auth::user();
 
         $user->FIO = $request->FIO;
-        $user->email = $request->email;
         $user->phone = $request->phone;
         $user->save();
 

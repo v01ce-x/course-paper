@@ -12,7 +12,6 @@
                 <span class="text-red-400">{{ $errors->first('email') }}</span>
             @else
                 <label for="email" class="text-sm font-medium text-[#0A2843]">Email</label>
-
             @endif
             <input name="email" id="email" type="email" autocomplete="off" class="w-full h-13 px-4 border border-gray-200 rounded-[10px] text-sm text-black outline-none transition-colors bg-[#FAFAFA]" placeholder="example@gmail.com" value="{{ old('email') }}">
         </div>
@@ -20,7 +19,6 @@
         <div class="flex flex-col gap-2">
             <label for="password" class="text-sm font-medium text-[#0A2843]">Пароль</label>
             <input id="password" autocomplete="off" name="password" type="password" class="w-full h-13 px-4 border border-gray-200 rounded-[10px] text-sm text-black outline-none transition-colors bg-[#FAFAFA]" placeholder="***********">
-            <a href="{{ route('password.forgot') }}" class="self-end text-xs text-primary hover:text-primary-hover mt-1">Забыли пароль?</a>
         </div>
 
         <button class="w-full h-13.5 bg-primary hover:bg-primary-hover text-white rounded-[10px] text-base font-semibold cursor-pointer mt-2.5 transition-colors">

@@ -39,7 +39,7 @@
                 </div>
                 <div class="flex justify-between py-2.5 border-b border-[#F0F0F0] text-sm">
                     <span class="text-neutral-500">Телефон</span>
-                    <span class="font-medium text-[#0A2843]">{{ $user->phone ?? 'Не указан' }}</span>
+                    <span class="font-medium text-[#0A2843]">{{ $user->formatted_phone ?? 'Не указан' }}</span>
                 </div>
                 <div class="flex justify-between py-2.5 border-b border-[#F0F0F0] text-sm">
                     <span class="text-neutral-500">Email</span>

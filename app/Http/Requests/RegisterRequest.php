@@ -15,7 +15,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'FIO' => 'required|string|max:255',
+            'FIO' => 'required|string|max:255|regex:/^[а-яА-ЯёЁ\s-]+$/u',
             'email' => 'required|string|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
         ];
@@ -25,6 +25,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'FIO.required' => 'Имя обязательно для заполнения',
+            'FIO.regex' => 'ФИО должно содержать только кириллицу',
             'FIO.max' => 'Имя не должно превышать 255 символов',
             'email.required' => 'Почта обязательна для заполнения',
             'email.email' => 'Не подходящий формат почты',

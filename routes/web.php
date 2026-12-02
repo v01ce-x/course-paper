@@ -32,31 +32,16 @@ Route::prefix('profile')->group(function () {
     Route::middleware('auth')->post('/edit', [ProfileController::class, 'edit'])->name('profile.edit.post');
 });
 
-// 10. Вход
+// Вход
 Route::middleware('guest')->get('/login', [AuthController::class, 'loginView'])->name('login');
 Route::middleware('guest')->post('/login', [AuthController::class, 'login'])->name('login.post');
 
-// 11. Регистрация
+// Регистрация
 Route::middleware('guest')->get('/register', [AuthController::class, 'registerView'])->name('register');
 Route::middleware('guest')->post('/register', [AuthController::class, 'register'])->name('register.post');
 
-// 12. Выход
+// Выход
 Route::middleware('auth')->post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-// 13. Запрос на сброс пароля (ввод email)
-Route::middleware('guest')->get('/forgot-password', function () {
-    return view('pages.auth.forgot-password');
-})->name('password.forgot');
-
-// 14. Ввод кода подтверждения
-Route::middleware('guest')->get('/password-verify', function () {
-    return view('pages.auth.entering-mail');
-})->name('password.verify');
-
-// 15. Новый пароль
-Route::middleware('guest')->get('/password-reset', function () {
-    return view('pages.auth.reset-password');
-})->name('password.reset');
 
 // ==========================================
 // 16-19. Панель Администратора (Экраны Админа)

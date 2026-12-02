@@ -59,8 +59,7 @@ class BookController extends Controller
 
         if ($search) {
             $query->where(function ($query) use ($search) {
-                $query->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('description', 'like', '%' . $search . '%');
+                $query->where('title', 'like', '%' . $search . '%');
             });
         }
 

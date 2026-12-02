@@ -15,7 +15,7 @@ return new class extends Migration
            $table->string('email')->unique();
            $table->string('password');
            $table->string('phone')->nullable();
-           $table->string('role')->default('user');
+           $table->enum('status', ['user', 'admin'])->default('user'); #либо внешний ключ, либо enum
            $table->timestamps();
         });
     }
