@@ -69,3 +69,8 @@ Route::middleware(['auth', 'admin'])
     Route::post('/authors/create', [AdminAuthorController::class, 'create'])->name('admin.authors.create');
     Route::post('/authors/{id}', [AdminAuthorController::class, 'delete'])->name('admin.authors.delete');
 });
+
+// Страница 404 для несуществующих маршрутов
+Route::fallback(function () {
+    return response()->view('pages.errors.404', [], 404);
+})->name('fallback');

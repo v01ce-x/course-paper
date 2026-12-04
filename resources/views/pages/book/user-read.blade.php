@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-    <h1 class="text-xl sm:text-2xl font-bold text-black dark:text-white mb-0">Книги, которые читаю</h1>
+    <h1 class="text-xl sm:text-2xl font-bold text-black dark:text-white mb-0">Книги, которые прочитал</h1>
 
     <x-ui.sort-dropdown />
 </div>
