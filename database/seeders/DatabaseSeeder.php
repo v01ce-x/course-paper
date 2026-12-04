@@ -15,9 +15,6 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             GenreSeeder::class,
             AuthorSeeder::class,
-            BookSeeder::class,
-            ReviewSeeder::class,
-            UserBookSeeder::class,
         ]);
     }
 }

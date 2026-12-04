@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
@@ -14,6 +16,10 @@
   --color-border-subtle: #ECECEC;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 /* Общие глобальные классы и утилиты контейнера */
 @layer components {
   .container-custom {
@@ -21,8 +27,8 @@
     max-width: 1220px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .container-full {
@@ -30,8 +36,16 @@
     max-width: 1440px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-custom,
+    .container-full {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
   }
 }
 

@@ -4,6 +4,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\BookController as AdminBookController;
+use App\Http\Controllers\Admin\AuthorController as AdminAuthorController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('books')->group(function () {
@@ -26,7 +30,7 @@ Route::prefix('books')->group(function () {
 });
 
 Route::prefix('profile')->group(function () {
-    Route::get('/', [ProfileController::class, 'index'])->name('profile');
+    Route::middleware('auth')->get('/', [ProfileController::class, 'index'])->name('profile');
 
     Route::middleware('auth')->get('/edit', [ProfileController::class, 'modal'])->name('profile.edit');
     Route::middleware('auth')->post('/edit', [ProfileController::class, 'edit'])->name('profile.edit.post');
@@ -43,27 +47,25 @@ Route::middleware('guest')->post('/register', [AuthController::class, 'register'
 // Выход
 Route::middleware('auth')->post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// ==========================================
-// 16-19. Панель Администратора (Экраны Админа)
-// ==========================================
-Route::prefix('admin')->group(function () {
-    // Список книг администратора
-    Route::get('/book', function () {
-        return view('pages.admin.books');
-    })->name('admin.book');
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.index');
 
-    // Редактирование страниц книги
-    Route::get('/book/pages', function () {
-        return view('pages.admin.book-pages');
-    })->name('admin.book.edit-pages');
+    // Управление книгами
+    Route::get('/book', [AdminBookController::class, 'index'])->name('admin.books');
+    Route::get('/book/create', [AdminBookController::class, 'create'])->name('admin.book.create');
+    Route::post('/book/create', [AdminBookController::class, 'store'])->name('admin.book.store');
+    Route::get('/book/{id}/edit', [AdminBookController::class, 'edit'])->name('admin.book.edit')->whereNumber('id');
+    Route::post('/book/{id}/edit', [AdminBookController::class, 'update'])->name('admin.book.update')->whereNumber('id');
+    Route::post('/book/{id}', [AdminBookController::class, 'delete'])->name('admin.book.delete')->whereNumber('id');
 
-    // Удаление книги
-    Route::get('/book/delete', function () {
-        return view('pages.admin.book-delete');
-    })->name('admin.book.delete');
+    // Управление комментариями
+    Route::get('/reviews', [AdminReviewController::class, 'index'])->name('admin.reviews');
+    Route::post('/reviews/{id}', [AdminReviewController::class, 'delete'])->name('admin.reviews.delete');
 
-    // Управление комментариями (создание, удаление)
-    Route::get('/comments', function () {
-        return view('pages.admin.comments');
-    })->name('admin.comments');
+    // Кправление авторами
+    Route::get('/authors', [AdminAuthorController::class, 'index'])->name('admin.authors');
+    Route::post('/authors/create', [AdminAuthorController::class, 'create'])->name('admin.authors.create');
+    Route::post('/authors/{id}', [AdminAuthorController::class, 'delete'])->name('admin.authors.delete');
 });

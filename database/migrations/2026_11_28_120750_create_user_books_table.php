@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('user_books', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('book_id')->constrained('book')->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
 
             $table->primary(['user_id', 'book_id']);
 

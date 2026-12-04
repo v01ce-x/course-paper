@@ -24,7 +24,7 @@ class ProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'FIO' => 'required|string|max:255|regex:/^[а-яА-ЯёЁ\s-]+$/u',
+            'FIO' => 'required|string|min:2|max:255|regex:/^[а-яА-ЯёЁ\s-]+$/u',
             'phone' => ['required', 'string', 'regex:/^7\d{10}$/', 'unique:users,phone']
         ];
     }
@@ -32,9 +32,10 @@ class ProfileRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'FIO.required' => 'Имя обязательно для заполнения',
+            'FIO.required' => 'ФИО обязательно для заполнения',
             'FIO.regex' => 'ФИО должно содержать только кириллицу',
-            'FIO.max' => 'Имя не должно превышать 255 символов',
+            'FIO.max' => 'ФИО не должно превышать 255 символов',
+            'FIO.min' => 'ФИО не может быть меньше 2 символов',
             'phone.regex' => 'Введите корректный номер телефона полностью.',
         ];
     }

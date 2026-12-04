@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('degree_details', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('book_id')->constrained('book')->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
 
             $table->enum('status', ['Краткая', 'Стандартная', 'Расширенная']);
             $table->text('text');

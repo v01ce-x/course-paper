@@ -1,13 +1,13 @@
 @extends('layouts.app', ['title' => 'Избранное - Кратко Читай'])
 
 @section('content')
-<div class="flex justify-between items-center gap-5 flex-wrap">
-    <h1 class="text-2xl font-bold text-black mb-0">Избранные книги</h1>
+<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+    <h1 class="text-xl sm:text-2xl font-bold text-black dark:text-white mb-0">Избранные книги</h1>
 
     <x-ui.sort-dropdown />
 </div>
 
-<div class="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-x-6 gap-y-9 mt-8">
+<div class="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(175px,1fr))] gap-4 sm:gap-x-6 sm:gap-y-9 mt-6 sm:mt-8">
     @foreach ($favouriteBooks as $book)
         <x-ui.book-card
             :id="$book['id']"

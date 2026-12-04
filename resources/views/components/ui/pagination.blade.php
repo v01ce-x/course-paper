@@ -25,19 +25,17 @@
         <a
             href="{{ request()->fullUrlWithQuery(['page' => $current - 1]) }}"
             @class([
-                'w-9 h-9 rounded-[10px] border border-gray-200 bg-white flex items-center justify-center transition-colors',
-                'text-gray-300 cursor-not-allowed' => $current <= 1,
-                'text-[#0A2843] cursor-pointer hover:border-primary hover:text-primary hover:bg-primary-light/50' => $current > 1,
+                'w-9 h-9 rounded-[10px] border border-gray-200 dark:border-neutral-700 bg-white dark:bg-[#161926] flex items-center justify-center transition-colors',
+                'text-gray-300 dark:text-neutral-600 cursor-not-allowed' => $current <= 1,
+                'text-[#0A2843] dark:text-neutral-200 cursor-pointer hover:border-primary hover:text-primary hover:bg-primary-light/50 dark:hover:bg-primary/20' => $current > 1,
             ])
         >
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M12.5 5l-5 5 5 5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <x-ui.icon name="chevron_left" class="w-4 h-4" />
         </a>
 
         @foreach ($items as $item)
             @if ($item === '...')
-                <span class="px-1.5 text-[13px] text-neutral-400 select-none">...</span>
+                <span class="px-1.5 text-[13px] text-neutral-400 dark:text-neutral-500 select-none">...</span>
             @else
                 @php $isActive = $item === $current; @endphp
                 <a
@@ -45,7 +43,7 @@
                     @class([
                         'min-w-9 h-9 px-3 rounded-[10px] border text-[13px] flex items-center justify-center cursor-pointer transition-colors',
                         'border-primary bg-primary text-white font-semibold' => $isActive,
-                        'border-gray-200 bg-white text-[#0A2843] font-medium hover:border-primary hover:text-primary hover:bg-primary-light/50' => !$isActive,
+                        'border-gray-200 dark:border-neutral-700 bg-white dark:bg-[#161926] text-[#0A2843] dark:text-neutral-200 font-medium hover:border-primary hover:text-primary hover:bg-primary-light/50 dark:hover:bg-primary/20' => !$isActive,
                     ])
                 >
                     {{ $item }}
@@ -56,14 +54,12 @@
         <a
             href="{{ request()->fullUrlWithQuery(['page' => $current + 1]) }}"
             @class([
-                'w-9 h-9 rounded-[10px] border border-gray-200 bg-white flex items-center justify-center transition-colors',
-                'text-gray-300 cursor-not-allowed' => $current >= $total,
-                'text-[#0A2843] cursor-pointer hover:border-primary hover:text-primary hover:bg-primary-light/50' => $current < $total,
+                'w-9 h-9 rounded-[10px] border border-gray-200 dark:border-neutral-700 bg-white dark:bg-[#161926] flex items-center justify-center transition-colors',
+                'text-gray-300 dark:text-neutral-600 cursor-not-allowed' => $current >= $total,
+                'text-[#0A2843] dark:text-neutral-200 cursor-pointer hover:border-primary hover:text-primary hover:bg-primary-light/50 dark:hover:bg-primary/20' => $current < $total,
             ])
         >
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <x-ui.icon name="chevron_right" class="w-4 h-4" />
         </a>
     </nav>
 @endif

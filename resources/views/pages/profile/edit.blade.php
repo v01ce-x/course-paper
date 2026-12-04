@@ -1,15 +1,15 @@
 @extends('layouts.app', ['title' => 'Редактирование профиля - Кратко Читай'])
 
 @section('content')
-    <div class="max-w-120 mx-auto my-7 bg-white rounded-[20px] p-8 sm:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-200">
-        <h1 class="text-2xl font-bold text-center mb-7 text-black">Редактирование</h1>
+    <div class="max-w-120 mx-auto my-3 sm:my-7 bg-white dark:bg-[#161926] rounded-[20px] p-6 sm:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-200 dark:border-neutral-800 transition-colors">
+        <h1 class="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-7 text-black dark:text-white">Редактирование</h1>
 
         <form class="flex flex-col gap-5" action="{{ route('profile.edit.post') }}" method="POST">
             @csrf
 
             <div class="flex flex-col gap-2">
-                <label for="FIO" class="text-sm font-medium text-[#0A2843]">ФИО</label>
-                <input type="text" id="FIO" name="FIO" class="w-full h-13 px-4 border border-gray-200 rounded-[10px] text-sm text-black outline-none transition-colors bg-[#FAFAFA]" placeholder="Введите ваше имя" value="{{ old('FIO', $user->FIO) }}">
+                <label for="FIO" class="text-sm font-medium text-[#0A2843] dark:text-neutral-200">ФИО</label>
+                <input type="text" id="FIO" name="FIO" class="w-full h-13 px-4 border border-gray-200 dark:border-neutral-700 rounded-[10px] text-sm text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-neutral-500 outline-none transition-colors bg-[#FAFAFA] dark:bg-neutral-900/70" placeholder="Введите ваше имя" value="{{ old('FIO', $user->FIO) }}">
 
                 @error('FIO')
                     <span class="text-xs text-red-500">{{ $message }}</span>
@@ -17,8 +17,8 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <label for="phone" class="text-sm font-medium text-[#0A2843]">Номер телефона</label>
-                <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" class="w-full h-13 px-4 border border-gray-200 rounded-[10px] text-sm text-black outline-none transition-colors bg-[#FAFAFA]" placeholder="+7 (999) 000-00-00" value="{{ old('phone', $user->phone) }}">
+                <label for="phone" class="text-sm font-medium text-[#0A2843] dark:text-neutral-200">Номер телефона</label>
+                <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" class="w-full h-13 px-4 border border-gray-200 dark:border-neutral-700 rounded-[10px] text-sm text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-neutral-500 outline-none transition-colors bg-[#FAFAFA] dark:bg-neutral-900/70" placeholder="+7 (999) 000-00-00" value="{{ old('phone', $user->phone) }}">
 
                 @error('phone')
                     <span class="text-xs text-red-500">{{ $message }}</span>
@@ -29,8 +29,11 @@
                 Отредактировать
             </button>
 
-            <div class="text-center text-[13px] text-neutral-500 mt-4">
-                <a href="{{ route('profile') }}" class="text-primary hover:text-primary-hover font-semibold">← Вернуться в профиль</a>
+            <div class="text-center text-[13px] text-neutral-500 dark:text-neutral-400 mt-4">
+                <a href="{{ route('profile') }}" class="inline-flex items-center gap-1.5 text-primary dark:text-[#A99BFF] hover:text-primary-hover font-semibold">
+                    <x-ui.icon name="arrow_left" class="w-4 h-4" />
+                    <span>Вернуться в профиль</span>
+                </a>
             </div>
         </form>
     </div>
